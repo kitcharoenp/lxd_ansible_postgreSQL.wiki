@@ -1,4 +1,3 @@
-# Welcome to the LXD_Ansible_PostgreSQL wiki!
 # What's LXD?
 [LXD](https://linuxcontainers.org/lxd/introduction/) is a next generation system container manager. It offers a user experience similar to virtual machines but using Linux containers instead.
 
