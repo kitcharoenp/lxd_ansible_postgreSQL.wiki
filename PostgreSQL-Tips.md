@@ -27,3 +27,7 @@ old_value_float    |
 old_value_integer  | 0
 productions=#
 ```
+
+### PostgreSQL DESCRIBE TABLE
+Issue the command \d table_name or \d+ table_name to find the information on columns of a table.
+ 
