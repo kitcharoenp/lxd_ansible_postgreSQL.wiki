@@ -69,3 +69,42 @@ Success. You can now start the database server using:
 
 postgres@citus:~$
 ```
+
+
+```
+postgres@citus:~$ pg_ctl -D citus/coordinator -o "-p 9700" -l coordinator_logfile start
+waiting for server to start.... done
+server started
+postgres@citus:~$ pg_ctl -D citus/worker1 -o "-p 9701" -l worker1_logfile start
+waiting for server to start.... done
+server started
+postgres@citus:~$ pg_ctl -D citus/worker2 -o "-p 9702" -l worker2_logfile start
+waiting for server to start.... done
+server started
+postgres@citus:~$ psql -p 9700 -c "CREATE EXTENSION citus;"
+CREATE EXTENSION
+postgres@citus:~$ psql -p 9701 -c "CREATE EXTENSION citus;"
+CREATE EXTENSION
+postgres@citus:~$ psql -p 9702 -c "CREATE EXTENSION citus;"
+CREATE EXTENSION
+postgres@citus:~$ psql -p 9700 -c "SELECT * from master_add_node('localhost', 9701);"
+ nodeid | groupid | nodename  | nodeport | noderack | hasmetadata | isactive | noderole | nodecluster 
+--------+---------+-----------+----------+----------+-------------+----------+----------+-------------
+      1 |       1 | localhost |     9701 | default  | f           | t        | primary  | default
+(1 row)
+
+postgres@citus:~$ psql -p 9700 -c "SELECT * from master_add_node('localhost', 9702);"
+ nodeid | groupid | nodename  | nodeport | noderack | hasmetadata | isactive | noderole | nodecluster 
+--------+---------+-----------+----------+----------+-------------+----------+----------+-------------
+      2 |       2 | localhost |     9702 | default  | f           | t        | primary  | default
+(1 row)
+
+postgres@citus:~$ psql -p 9700 -c "select * from master_get_active_worker_nodes();"
+ node_name | node_port 
+-----------+-----------
+ localhost |      9701
+ localhost |      9702
+(2 rows)
+
+postgres@citus:~$
+```
